@@ -1,72 +1,85 @@
 const project_dir = path self | path dirname
 
-def main [] {
-    let configs = [
-        {
-            name: autohotkey
-            target_dir: (
-                [
-                    $env.USERPROFILE
-                    'AppData'
-                    'Roaming'
-                    'Microsoft'
-                    'Windows'
-                    'Start Menu'
-                    'Programs'
-                    'Startup'
-                ]
-                | path join
-            )
-        }
-        {
-            name: intellij
-            target_dir: $env.USERPROFILE
-        }
-        {
-            name: nushell
-            target_dir: (
+let configs = [
+    {
+        name: autohotkey
+        target_dir: (
+            [
                 $env.USERPROFILE
-                | path join '.config' 'nushell'
-            )
-        }
-        {
-            name: nvim
-            target_dir: (
+                'AppData'
+                'Roaming'
+                'Microsoft'
+                'Windows'
+                'Start Menu'
+                'Programs'
+                'Startup'
+            ]
+            | path join
+        )
+    }
+    {
+        name: ideavim
+        target_dir: $env.USERPROFILE
+    }
+    {
+        name: nushell
+        target_dir: (
+            $env.USERPROFILE
+            | path join '.config' 'nushell'
+        )
+    }
+    {
+        name: nvim
+        target_dir: (
+            $env.USERPROFILE
+            | path join '.config' 'nvim'
+        )
+    }
+    {
+        name: psmux
+        target_dir: $env.USERPROFILE
+    }
+    {
+        name: rider
+        target_dir: (
+            [
                 $env.USERPROFILE
-                | path join '.config' 'nvim'
-            )
-        }
-        {
-            name: psmux
-            target_dir: $env.USERPROFILE
-        }
-        {
-            name: ripgrep
-            target_dir: $env.USERPROFILE
-        }
-        {
-            name: terminal
-            target_dir: (
-                $env.USERPROFILE
-                | path join '.config' 'terminal'
-            )
-        }
-        {
-            name: wezterm
-            target_dir: (
-                $env.USERPROFILE
-                | path join '.config' 'wezterm'
-            )
-        }
-        {
-            name: zed
-            target_dir: (
-                $env.USERPROFILE
-                | path join 'AppData' 'Roaming' 'Zed'
-            )
-        }
-    ]
+                'AppData'
+                'Roaming'
+                'JetBrains'
+                'Rider2026.3'
+                'resharper-host'
+            ]
+        )
+    }
+    {
+        name: ripgrep
+        target_dir: $env.USERPROFILE
+    }
+    {
+        name: terminal
+        target_dir: (
+            $env.USERPROFILE
+            | path join '.config' 'terminal'
+        )
+    }
+    {
+        name: wezterm
+        target_dir: (
+            $env.USERPROFILE
+            | path join '.config' 'wezterm'
+        )
+    }
+    {
+        name: zed
+        target_dir: (
+            $env.USERPROFILE
+            | path join 'AppData' 'Roaming' 'Zed'
+        )
+    }
+]
 
+def main [] {
     $configs
     | each {|con|
         print $"(ansi yellow_bold)--- Inititalizing: (ansi white)($con.name) (ansi yellow)---(ansi reset)"
@@ -84,14 +97,15 @@ def main [] {
             let parent_dir = $link_path | path dirname
 
             if not ($parent_dir | path exists) {
+                print $"(ansi green)Folder created: (ansi white)($parent_dir)(ansi reset)"
                 mkdir $parent_dir
             }
 
             if not ($link_path | path exists --no-symlink) {
                 ^mklink $link_path $source_path | ignore
-                print $"(ansi green)Symlink created: (ansi white)($relative_path)(ansi reset)"
+                print $"(ansi green)Symlink created: (ansi white)($link_path)(ansi reset)"
             } else {
-                print $"(ansi yellow)Symlink already exists: (ansi white)($relative_path)(ansi reset)"
+                print $"(ansi yellow)Symlink already exists: (ansi white)($link_path)(ansi reset)"
             }
         }
 

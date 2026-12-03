@@ -11,9 +11,9 @@ ls $current_dir
     if not ($target_path | path exists) {
         cp $file.name $target_path
 
-        print $"(ansi green)File copied: (ansi white)($file.name | path basename)(ansi reset)"
+        print $"(ansi green)File copied: (ansi white)($target_path)(ansi reset)"
     } else {
-        print $"(ansi yellow)File already exists: (ansi white)($file.name | path basename)(ansi reset)"
+        print $"(ansi yellow)File already exists: (ansi white)($target_path)(ansi reset)"
     }
 }
 | ignore
