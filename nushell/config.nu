@@ -29,6 +29,9 @@ $env.config.buffer_editor = 'nvim'
 $env.config.edit_mode = 'vi'
 $env.config.table.mode = 'light'
 
+$env.YAZI_FILE_ONE = 'C:\Program Files\Git\usr\bin\file.exe'
+$env.RIPGREP_CONFIG_PATH = ($env.USERPROFILE | path join ".ripgreprc")
+
 $env.PROMPT_COMMAND_RIGHT = ''
 $env.PROMPT_INDICATOR_VI_NORMAL = ': '
 $env.PROMPT_INDICATOR_VI_INSERT = '> '
@@ -88,8 +91,6 @@ $env.config.keybindings ++= [
         ]
     }
 ]
-
-$env.RIPGREP_CONFIG_PATH = ($env.USERPROFILE | path join ".ripgreprc")
 
 def npm [...$args] {
     error make "Not implemented. Run PowerShell instead."
