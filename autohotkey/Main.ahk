@@ -10,9 +10,14 @@
     if WinExist("ahk_exe wezterm-gui.exe")
         WinActivate
     else if !launching {
+        userHome := EnvGet("USERPROFILE")
+        fullPath := userHome "/scoop/shims/wezterm-gui.exe"
+
         launching := true
-        Run "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/Wezterm"
+
+        Run(fullPath)
         WinWait "ahk_exe wezterm-gui.exe",, 10
+
         launching := false
     }
 }
