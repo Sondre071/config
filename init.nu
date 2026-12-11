@@ -50,6 +50,7 @@ let configs = [
                 'Rider2026.3'
                 'resharper-host'
             ]
+            | path join
         )
     }
     {
@@ -80,6 +81,10 @@ let configs = [
 ]
 
 def main [] {
+    create-symlinks
+}
+
+def create-symlinks [] {
     $configs
     | each {|con|
         print $"(ansi yellow_bold)--- Inititalizing: (ansi white)($con.name) (ansi yellow)---(ansi reset)"
