@@ -36,6 +36,7 @@
             "space f g": "buffer_search::Deploy",
             "space f o": "outline::Toggle",
             "space f p": "workspace::CopyPath",
+            "space f r": "tab_switcher::Toggle",
             "space y": "editor::Copy",
             "space p": "editor::Paste",
 
@@ -43,6 +44,14 @@
             "space g g": "workspace::NewSearch",
             "space g s": "text_finder::Toggle",
             "space g o": "project_symbols::Toggle",
+            "space o r": "editor::Rename",
+            "space g i": "editor::GoToImplementation",
+            "space g d": "editor::GoToDefinition",
+            "space g u": "editor::FindAllReferences",
+
+            // Scope
+            "space s j": "vim::NextMethodStart",
+            "space s k": "vim::PreviousMethodStart",
         },
     },
     // Unbinds
