@@ -40,6 +40,13 @@ let configs = [
         target_dir: $env.USERPROFILE
     }
     {
+        name: mpv
+        target_dir: (
+            $env.USERPROFILE
+            | path join 'scoop' 'apps' 'mpv' 'current' 'portable_config'
+        )
+    }
+    {
         name: rider
         target_dir: (
             [
