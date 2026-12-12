@@ -19,6 +19,12 @@ scoop install wezterm-nightly
 
 scoop install nu
 
+scoop install neovim
+
+scoop install ripgrep
+
+scoop install gh
+
 scoop bucket add psmux https://github.com/psmux/scoop-psmux
 scoop install psmux
 ```
