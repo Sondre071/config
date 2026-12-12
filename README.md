@@ -12,10 +12,15 @@ Run `init.nu` using NuShell
 
 Turn on _developer mode_ within Windows System Settings to allow the script to create symlinks.
 
-### Install NuShell
+### Installs
 
 ```shell
+scoop install wezterm-nightly
+
 scoop install nu
+
+scoop bucket add psmux https://github.com/psmux/scoop-psmux
+scoop install psmux
 ```
 
 ### Enable NuShell easy file invocation
@@ -37,10 +42,3 @@ config path is found by running:
 ### NeoVim config path
 
 Set the environment variable `XDG_CONFIG_HOME` to the config directory.
-
-### Install psmux
-
-```shell
-scoop bucket add psmux https://github.com/psmux/scoop-psmux
-scoop install psmux
-```
