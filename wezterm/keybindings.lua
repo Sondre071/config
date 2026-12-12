@@ -10,6 +10,12 @@ local function is_nvim(pane)
     return success and vim_env == "true"
 end
 
+local rename_tab_description = wezterm.format({
+    { Foreground = { AnsiColor = "Aqua" } },
+    { Text = "Rename tab" },
+    "ResetAttributes",
+})
+
 local M = {}
 
 function M.build_keys()
@@ -97,6 +103,26 @@ function M.build_keys()
             key = "l",
             mods = "CTRL|SHIFT",
             action = act.ActivateTabRelative(1),
+        },
+        {
+            key = "r",
+            mods = "CTRL|SHIFT",
+            action = wezterm.action_callback(function(window, pane)
+                window:perform_action(
+                    act.PromptInputLine({
+                        description = rename_tab_description,
+                        prompt = "> ",
+                        initial_value = window:active_tab():get_title(),
+                        action = wezterm.action_callback(function(inner_window, _, line)
+                            -- line is nil when cancelled with Escape
+                            if line then
+                                inner_window:active_tab():set_title(line)
+                            end
+                        end),
+                    }),
+                    pane
+                )
+            end),
         },
 
         -- Scroll
