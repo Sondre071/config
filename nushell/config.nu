@@ -100,8 +100,9 @@ def npx [...$args] {
     error make "Not implemented. Run PowerShell instead."
 }
 
-def pnpm [...$args] {
-    error make "Not implemented. Run PowerShell instead."
+# Runs pnpm through PowerShell instead.
+def --wrapped pnpm [...args] {
+    pwsh -CommandWithArgs 'pnpm @args; exit $LASTEXITCODE' ...$args
 }
 
 const NU_LIB_DIRS = [
