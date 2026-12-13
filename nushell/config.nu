@@ -27,13 +27,15 @@ $env.config.shell_integration.osc133 = false
 
 $env.config.buffer_editor = 'nvim'
 $env.config.edit_mode = 'vi'
+$env.config.cursor_shape.vi_insert = 'blink_line'
+$env.config.cursor_shape.vi_normal = 'block'
 $env.config.table.mode = 'light'
 
 $env.YAZI_FILE_ONE = 'C:\Program Files\Git\usr\bin\file.exe'
 $env.RIPGREP_CONFIG_PATH = ($env.USERPROFILE | path join ".ripgreprc")
 
 $env.PROMPT_COMMAND_RIGHT = ''
-$env.PROMPT_INDICATOR_VI_NORMAL = ': '
+$env.PROMPT_INDICATOR_VI_NORMAL = '> '
 $env.PROMPT_INDICATOR_VI_INSERT = '> '
 $env.PROMPT_MULTILINE_INDICATOR = ': '
 
