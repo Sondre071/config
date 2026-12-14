@@ -35,7 +35,7 @@ To skip the `nu` keyword and inject nu config into scripts, run this within Admi
 
 ```cmd
 assoc .nu=NushellScript
-ftype NushellScript="C:\Path\To\nu.exe" --env-config "C:\Path\To\env.nu" "%1" %*
+ftype NushellScript="C:\Path\To\nu.exe" --experimental-options native-clip --config "C:\Path\To\config.nu" "%1" %*
 ```
 
 nu.exe is found by running:
