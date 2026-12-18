@@ -1,7 +1,5 @@
 -- Indentation
-
 vim.cmd("filetype indent off") -- No file-specific rules.
-
 vim.opt.expandtab = true -- Use spaces instead of tabs
 vim.opt.shiftwidth = 4 -- Number of spaces for auto-indent
 vim.opt.tabstop = 4 -- Number of spaces a tab counts for
@@ -12,6 +10,9 @@ vim.g.mapleader = " "
 vim.keymap.set("v", "<leader>y", '"+y', { desc = "Yank selection to clipboard" })
 vim.keymap.set("n", "<leader>p", '"+p', { desc = "Paste from clipboard" })
 vim.keymap.set("v", "<leader>p", '"+p', { desc = "Paste from clipboard, replacing selection" })
+
+-- Open oil
+vim.keymap.set("n", "-", "<CMD>Oil<CR>")
 
 -- Tab state
 local function set_user_var(name, value)
@@ -52,4 +53,18 @@ vim.o.shellpipe = '2>&1 | %%{ "$_" } | Tee-Object %s; exit $LastExitCode'
 -- Setting shell quote options
 vim.o.shellquote = ""
 vim.o.shellxquote = ""
+
+-- Oil file manager
+vim.pack.add({
+    {
+        src = 'https://github.com/stevearc/oil.nvim'
+    }
+})
+
+require("oil").setup({
+    keymaps = {
+        ["h"] = "actions.parent",
+        ["l"] = "actions.select"
+    }
+})
 
