@@ -203,11 +203,11 @@ function M.build_key_tables()
             -- Panes
             {
                 key = "v",
-                action = act.SplitVertical({ domain = "CurrentPaneDomain" }),
+                action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }),
             },
             {
                 key = "s",
-                action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }),
+                action = act.SplitVertical({ domain = "CurrentPaneDomain" }),
             },
             {
                 key = "c",
