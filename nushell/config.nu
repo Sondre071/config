@@ -94,15 +94,15 @@ $env.config.keybindings ++= [
     }
 ]
 
-def npm [...$args] {
-    error make "Not implemented. Run PowerShell instead."
+# Runs node commands through powershell
+def --wrapped npm [...args] {
+    pwsh -CommandWithArgs 'npm @args; exit $LASTEXITCODE' ...$args
 }
 
-def npx [...$args] {
-    error make "Not implemented. Run PowerShell instead."
+def --wrapped npx [...args] {
+    pwsh -CommandWithArgs 'npx @args; exit $LASTEXITCODE' ...$args
 }
 
-# Runs pnpm through PowerShell instead.
 def --wrapped pnpm [...args] {
     pwsh -CommandWithArgs 'pnpm @args; exit $LASTEXITCODE' ...$args
 }
