@@ -65,13 +65,6 @@ let configs = [
         target_dir: $env.USERPROFILE
     }
     {
-        name: terminal
-        target_dir: (
-            $env.USERPROFILE
-            | path join '.config' 'terminal'
-        )
-    }
-    {
         name: wezterm
         target_dir: (
             $env.USERPROFILE
@@ -102,29 +95,42 @@ def create-symlinks [] {
         ls $"($root_dir)/**/*"
         | where type == file
         | each {|file|
-            let source_path = $file.name
-            let relative_path = $source_path | path relative-to $root_dir
-            let link_path = $target_dir | path join $relative_path
-
-            let parent_dir = $link_path | path dirname
+            let paths = do {
+                let target_path = do {
+                    # Strip off possible @copy_ in the file name.
+                    let parsed_filename = $file.name | str replace --regex '@copy_(?=[^\\]*$)' '' 
+                    
+                    $target_dir | path join ($parsed_filename | path relative-to $root_dir)
+                }
+                
+                let file_type = match (($file.name | path basename) =~ '^@copy_') {
+                        true => 'File'
+                        false => 'Symlink'
+                }
+                
+                { source: $file.name, target: $target_path, file_type: $file_type }
+            }
+            
+            let parent_dir = $paths.target | path dirname
 
             if not ($parent_dir | path exists) {
                 print $"(ansi green)Folder created: (ansi white)($parent_dir)(ansi reset)"
                 mkdir $parent_dir
             }
 
-            if not ($link_path | path exists --no-symlink) {
-                ^mklink $link_path $source_path | ignore
-                print $"(ansi green)Symlink created: (ansi white)($link_path)(ansi reset)"
+            if not ($paths.target | path exists --no-symlink) {
+                match $paths.file_type {
+                    'Symlink' => {
+                        ^mklink $paths.target $paths.source | ignore
+                    }
+                    'File' => {
+                        cp ($paths.source) ($paths.target | str replace '@copy_' '')
+                    }
+                }
+                print $"(ansi green)($paths.file_type) created: (ansi white)($paths.target)(ansi reset)"
             } else {
-                print $"(ansi yellow)Symlink already exists: (ansi white)($link_path)(ansi reset)"
+                print $"(ansi yellow)($paths.file_type) already exists: (ansi white)($paths.target)(ansi reset)"
             }
-        }
-
-        let extra_init = $root_dir | path join '.extras' 'init.nu'
-
-        if ($extra_init | path exists) {
-            nu $extra_init
         }
 
         print ''

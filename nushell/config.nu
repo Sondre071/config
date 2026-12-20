@@ -38,60 +38,31 @@ $env.PROMPT_INDICATOR_VI_NORMAL = '> '
 $env.PROMPT_INDICATOR_VI_INSERT = '> '
 $env.PROMPT_MULTILINE_INDICATOR = ': '
 
+def leader-key [] {
+    match (input listen --types [key]).code {
+        's' => { scripts-menu }
+        'n' => { snippets-menu }
+        'm' => { move-menu }
+        _ => {}
+    }
+}
+
 $env.config.keybindings ++= [
     {
-        name: 'scripts-menu'
+        name: 'leader-key'
         modifier: 'none'
-        keycode: 'F1'
-        mode: [vi_normal vi_insert]
-        event: [
-            {
-                send: executehostcommand
-                cmd: 'scripts-menu'
-            }
-        ]
-    }
-    {
-        name: 'snippets-menu'
-        modifier: 'none'
-        keycode: 'F2'
-        mode: [vi_normal vi_insert]
-        event: [
-            {
-                send: executehostcommand
-                cmd: 'snippets-menu'
-            }
-        ]
-    }
-
-    # Simply re-bind default help menu away from F1
-    { 
-        name: help_menu
-        modifier: 'none'
-        keycode: 'F5'
+        keycode: 'space'
         mode: [vi_normal]
         event: [
             {
-                send: menu
-                name: help_menu
-            }
-        ]
-    }
-    
-    # Simply re-bind default help menu away from F1
-    { 
-        name: move_menu
-        modifier: 'none'
-        keycode: 'F3'
-        mode: [vi_normal vi_insert]
-        event: [
-            {
                 send: executehostcommand
-                cmd: 'move-menu'
+                cmd: 'leader-key'
             }
         ]
+
     }
 ]
+
 
 # Runs node commands through powershell
 def --wrapped npm [...args] {
