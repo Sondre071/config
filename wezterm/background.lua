@@ -11,7 +11,7 @@ function M.load()
         env_variable = "HOME"
     end
 
-    local path = string.format("%s/.config/terminal/background.json", os.getenv(env_variable))
+    local path = string.format("%s/.config/nushell/background.json", os.getenv(env_variable))
 
     local file = io.open(path, "r")
 

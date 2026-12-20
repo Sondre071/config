@@ -1,5 +1,5 @@
 export def main [] {
-    const scripts_path = '~/.config/terminal/scripts'
+    const scripts_path = '~/.config/nushell/scripts'
     | path expand
 
     let files = ls $"($scripts_path)/*/*" 

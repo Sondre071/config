@@ -1,4 +1,4 @@
-const file_path = '~/.config/terminal/favorite_paths'
+const file_path = '~/.config/nushell/favorite_paths'
 | path expand
 
 open $file_path

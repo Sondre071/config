@@ -1,5 +1,5 @@
 const media_root = 'D:\Videos\Media'
-const watch_data_path = ('~/.config/terminal/watch.json' | path expand)
+const watch_data_path = ('~/.config/nushell/watch.json' | path expand)
 let playlist_pos_path = ($env.TEMP | path join 'mpv-playlist-pos.txt')
 const video_ext = ['mkv' 'mp4' 'avi' 'mov' 'wmv' 'flv' 'webm' 'm4v' 'ts' 'm2ts' 'mpeg' 'mpg' 'vob']
 

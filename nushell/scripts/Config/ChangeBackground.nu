@@ -1,4 +1,4 @@
-const file_path = '~/.config/terminal/background.json'
+const file_path = '~/.config/nushell/background.json'
 | path expand
 
 def main [] {

@@ -1,5 +1,5 @@
 export def main [] {
-    const snippets_path = '~/.config/terminal/snippets'
+    const snippets_path = '~/.config/nushell/snippets'
     | path expand
 
     let files = ls $"($snippets_path)/*/*" 

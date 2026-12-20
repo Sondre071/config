@@ -1,5 +1,5 @@
 export def main [] {
-    const favorite_paths_path = '~/.config/terminal/favorite_paths'
+    const favorite_paths_path = '~/.config/nushell/favorite_paths'
     | path expand
 
     let path = open $favorite_paths_path

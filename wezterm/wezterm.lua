@@ -8,7 +8,7 @@ local config = wezterm.config_builder()
 
 -- Update background automatically, at runtime
 wezterm.add_to_config_reload_watch_list(
-  wezterm.home_dir .. '/.config/terminal/background.json'
+  wezterm.home_dir .. '/.config/nushell/background.json'
 )
 
 -- Window
@@ -46,8 +46,8 @@ config.inactive_pane_hsb = {
 config.background = background.load()
 
 -- Keybindings
-config.keys = keybindings.build_keys()
-config.key_tables = keybindings.build_key_tables()
+config.keys = keybindings.keys
+config.key_tables = keybindings.key_tables
 
 return config
 
